@@ -1,113 +1,95 @@
-﻿
-
-; Type two brackets and then move to the middle of them.
+﻿; [Ctrl + Alt + J] - Left one word
 $^!j::
-SendInput {LCtrl down}{Left}
-SendInput {LCtrl up}
+	SendInput {LCtrl down}{Left}
+	SendInput {LCtrl up}
 Return
 
-; Type two brackets and then move to the middle of them.
+; [Ctrl + Alt + L] - Right one word
 $^!l::
-SendInput {LCtrl down}{Right}
-SendInput {LCtrl up}
+	SendInput {LCtrl down}{Right}
+	SendInput {LCtrl up}
 Return
 
-
-; Type two brackets and then move to the middle of them.
+; [Shift + Alt + J] - Select left
 $+!j::
-SendInput {LShift down}{Left}
+	SendInput {LShift down}{Left}
 Return
 
+; [Shift + Alt + L] - Select right
 $+!l::
-SendInput {LShift down}{Right}
+	SendInput {LShift down}{Right}
 Return
 
-; Type two brackets and then move to the middle of them.
+; [Ctrl + Shift + Alt + J] - Select word left
 $+^!j::
-SendInput {LCtrl down}{LShift down}{Left}
+	SendInput {LCtrl down}{LShift down}{Left}
 Return
 
-; Type two brackets and then move to the middle of them.
+; [Ctrl + Shift + Alt + L] - Select word right
 $+^!l::
-SendInput {LCtrl down}{LShift down}{Right}
-Return
-
-; Type two brackets and then move to the middle of them.
-$!j::
-SendInput {Left}
-Return
-
-; Type two brackets and then move to the middle of them.
-$!l::
-SendInput {Right}
+	SendInput {LCtrl down}{LShift down}{Right}
 Return
 
 #HotkeyModifierTimeout 5000
 
-!i::
+; [Alt + I] - Up
+$!i::
 	SendInput {Up}
 Return
 
-
-
+; [Alt + L] - Right
+$!l::
+	SendInput {Right}
 Return
 
-; Type two brackets and then move to the middle of them.
+; [Alt + J] - Left
+$!j::
+	SendInput {Left}
+Return
+
+; [Alt + K] - Down
 $!k::
-SendInput {Down}
+	SendInput {Down}
 Return
 
-; Type two brackets and then move to the middle of them.
+Return
+
+; [Shift + Alt + I] - Line select up
 $!+i::
 SendInput {LShift down}{Up}
 Return
 
-; Type two brackets and then move to the middle of them.
+; [Shift + Alt + K] - Line select down
 $!+k::
 SendInput {LShift down}{Down}
 Return
 
-$!^i::
-SendInput {Up}
-Return
+;$!^i::
+;	SendInput {Up}
+;Return
 
-; Type two brackets and then move to the middle of them.
-$!^k::
-SendInput {Down}
-Return
+;$!^k::
+;	SendInput {Down}
+;Return
 
-; Press the Home key.
+; [Alt + H] - Go to line start
 $!h::
-SendInput {Home}
+	SendInput {Home}
 Return
 
-; Press the Home key while holding Shift.
+; [Shift + Alt + H] - Select line behind
 $+!h::
-SendInput {Shift down}{Home}
-SendInput {Shift up}
+	SendInput {Shift down}{Home}
+	SendInput {Shift up}
 Return
 
-; Press the End key.
+; [Shift + Alt + ;] - Go to line end
 $!;::
-SendInput {End}
+	SendInput {End}
 Return
 
-; Press the End key while holding Shift.
+; [Shift + Alt + ;] - Select line ahead
 $+!;::
-SendInput {Shift down}{End}
-SendInput {Shift up}
+	SendInput {Shift down}{End}
+	SendInput {Shift up}
 Return
-
-
-#NoEnv
-SendMode Input 
-
-
-^!+:: ; [ctrl] + [alt] + [+] (Control Alt Plus)
-
-if WinActive("ahk_exe ONENOTE.EXE") ; Checks if OneNote is active
-	Send,  {alt down}wb{alt up} {alt down}{+}{alt up}
-
-Return
-	;Sends keys to switch background and then sends  [alt]+[+] to go into equation mode
-
